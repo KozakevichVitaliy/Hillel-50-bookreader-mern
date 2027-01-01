@@ -2,12 +2,23 @@ import styles from './Button.module.scss'
 
 interface ButtonProps extends React.PropsWithChildren {
   text: string,
+  icon: React.JSX.Element,
+  className?: string,
+  onClick?: () => void;
 }
 
-const Button = ({ text }: ButtonProps) => {
+const Button = ({ text, icon, className, onClick }: ButtonProps) => {
   return (
-    <button type="button" className={styles['btn']} aria-pressed="true" data-toggle>
-      <span className={styles['when-added']}>
+    <button 
+        type="button" 
+        className={`${styles['btn']} ${className ?? ''}`} 
+        aria-pressed="true" 
+        data-toggle
+        onClick={onClick}
+    > 
+      {icon}
+      {text}
+      {/* <span className={styles['when-added']}>
         <svg 
           width="16" 
           height="16" 
@@ -20,7 +31,8 @@ const Button = ({ text }: ButtonProps) => {
           aria-hidden="true"
         >
           <path d="M5 12.5l4.5 4.5L19 7.5" />
-        </svg> {text}
+        </svg> 
+        {text}
       </span>
       <span className={styles['when-not-added']}>
         <svg 
@@ -35,8 +47,9 @@ const Button = ({ text }: ButtonProps) => {
         >
           <line x1="12" y1="5" x2="12" y2="19" />
           <line x1="5" y1="12" x2="19" y2="12" />
-        </svg> На полицю
-      </span>
+        </svg> 
+        {text}
+      </span> */}
     </button>
   )
 }

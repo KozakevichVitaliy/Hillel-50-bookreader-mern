@@ -1,14 +1,18 @@
 import { Link } from "react-router";
 import type { Book } from "../../types/types";
 import styles from "./BookItem.module.scss";
+import Button from "../Button/Button";
 
 interface BookItemProps {
   book: Book;
+  onClick?: () => void;
 }
 
-const BookItem = ({ book }: BookItemProps) => {
+const BookItem = ({ book, onClick }: BookItemProps) => {
+  const isAdded = false;
+
   return (
-    <li>
+    // <li>
       <article className={styles['book-card']}>
         <Link 
           to={`/books/${book.id}`} 
@@ -34,25 +38,50 @@ const BookItem = ({ book }: BookItemProps) => {
           </Link>
           <span className={styles['book-card__meta']}>{book.authors.join(', ')} · {book.year}</span>
         </div>
-        <button type="button" className={styles['btn']} aria-pressed="false" data-toggle>
-          <span className={styles['when-added']}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 12.5l4.5 4.5L19 7.5" />
-            </svg> 
-            На полиці
-          </span>
-          <span className={styles['when-not-added']}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <line x1="5" y1="12" x2="19" y2="12" />
-            </svg> 
-            На полицю
-          </span>
-        </button>
+        <Button 
+          text="На полицю" 
+          icon={isAdded ? <AddedIcon /> : <NotAddedIcon />} 
+          onClick={onClick}  
+        />
       </article>
-    </li>
+    // </li>
+  )
+}
+
+const AddedIcon = () => {
+  return (
+    <svg 
+      width="16" 
+      height="16" 
+      viewBox="0 0 24 24" 
+      fill="none" 
+      stroke="currentColor"
+      strokeWidth="2.4" 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
+      aria-hidden="true"
+    >
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  )
+}
+
+const NotAddedIcon = () => {
+  return (
+    <svg 
+      width="16" 
+      height="16" 
+      viewBox="0 0 24 24" 
+      fill="none" 
+      stroke="currentColor"
+      strokeWidth="2.4" 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
+      aria-hidden="true"
+    >
+      <line x1="12" y1="5" x2="12" y2="19" />
+      <line x1="5" y1="12" x2="19" y2="12" />
+    </svg>
   )
 }
 
