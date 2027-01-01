@@ -1,31 +1,40 @@
+import { useState } from 'react'
 import BooksList from '../../components/BooksList/BooksList'
+import SearchForm from '../../components/SearchForm/SearchForm'
 import styles from './Main.module.scss'
 
 const Main = () => {
+  const [searchQuery, setSearchQuery] = useState('')
+
+  const handleSubmitForm = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    console.log(searchQuery)
+  } 
+
+  const handleChangeQuery = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(event.target.value)
+  }
+
   return (
     <>
       <section className={'container ' + styles.hero}>
         <h1 className={styles['hero__title']}>Знайдіть наступну книгу</h1>
         <p className={styles['hero__lead']}>Шукайте серед мільйонів видань з Open Library і додавайте їх на свою полицю.</p>
-        <form className={styles['search-form']} role="search" data-demo-form>
-          <label htmlFor="q" className={styles.label}>Назва, автор або ISBN</label>
-          <div className={styles['search-form__row']}>
-            <div className={styles.search}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
-                strokeLinecap="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <line x1="16.5" y1="16.5" x2="21" y2="21" />
-              </svg>
-              <input id="q" name="q" type="search" value="Жадан" />
-            </div>
-            <button type="submit" className={styles['btn']} aria-label="Шукати">
-              Шукати
-            </button>
-          </div>
-        </form>
+        <SearchForm 
+          searchQuery={searchQuery} 
+          onChange={handleChangeQuery} 
+          onSubmit={handleSubmitForm} 
+        />
         <div className={styles.chips} role="group" aria-label="Жанр" data-single-select>
-          <button type="button" className={styles.chip} aria-pressed="true">Усі</button>
-          <button type="button" className={styles.chip} aria-pressed="false">Художня</button>
+          <button 
+            type="button" 
+            className={styles.chip} 
+            aria-pressed="true"
+          >
+            Усі
+          </button>
+          <button 
+            type="button" className={styles.chip} aria-pressed="false">Художня</button>
           <button type="button" className={styles.chip} aria-pressed="false">Нон-фікшн</button>
           <button type="button" className={styles.chip} aria-pressed="false">Програмування</button>
           <button type="button" className={styles.chip} aria-pressed="false">Поезія</button>
