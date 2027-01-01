@@ -7,7 +7,7 @@ import ChipsList from '../../components/ChipsList/ChipsList'
 
 const Main = () => {
   const [searchQuery, setSearchQuery] = useState('')
-  const [category, setCategory] = useState('')
+  const [category, setCategory] = useState('all')
   const [books, setBooks] = useState<Book[]>([]) 
 
   const handleSubmitForm = (event: React.FormEvent<HTMLFormElement>) => {
@@ -25,8 +25,16 @@ const Main = () => {
 
   useEffect(() => {
     const fetchBooks = async () => {
+      const url = new URL('https://6ac9270bfd7c536b1bda89ef.mockapi.io/books');
+      if (searchQuery) {
+        url.searchParams.set('search', searchQuery);
+      }
+      if (category !== 'all') {
+        url.searchParams.set('genre', category);
+      }
+      
       try {
-        const response = await fetch(`https://6ac9270bfd7c536b1bda89ef.mockapi.io/books`)
+        const response = await fetch(url)
         if (!response.ok) {
           throw new Error('Failed to fetch books')
         }
@@ -38,7 +46,7 @@ const Main = () => {
       }
     }
     fetchBooks()
-  }, [])
+  }, [searchQuery, category])
 
   return (
     <>
@@ -60,10 +68,12 @@ const Main = () => {
       </section>
 
       <section className={'container ' + styles.results} >
-        <div className={styles['results__head']}>
-          <h2 className={styles['results__title']}>Результати для «Жадан»</h2>
-          <p className={styles['results__meta']}>Знайдено 6 видань · джерело: Open Library</p>
-        </div>
+        {searchQuery && (
+          <div className={styles['results__head']}>
+            <h2 className={styles['results__title']}>Результати для «{searchQuery}»</h2>
+            <p className={styles['results__meta']}>Знайдено {books.length} видань · джерело: Open Library</p>
+          </div>
+        )}
         <BooksList books={books} />
       </section>
     </>
