@@ -1,5 +1,5 @@
 import styles from './ChipsList.module.scss'
-import { categories } from '../constants'
+import { categories } from '../../constants'
 
 interface ChipsListProps {
   selectedCategory: string;
