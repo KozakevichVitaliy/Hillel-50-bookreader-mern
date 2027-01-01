@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import type { Book } from '../../types/types'
 import BooksList from '../../components/BooksList/BooksList'
 import SearchForm from '../../components/SearchForm/SearchForm'
 import styles from './Main.module.scss'
@@ -7,6 +8,7 @@ import ChipsList from '../../components/ChipsList/ChipsList'
 const Main = () => {
   const [searchQuery, setSearchQuery] = useState('')
   const [category, setCategory] = useState('')
+  const [books, setBooks] = useState<Book[]>([]) 
 
   const handleSubmitForm = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -20,6 +22,23 @@ const Main = () => {
   const handleChangeCategory = (category: string) => {
     setCategory(category)
   }
+
+  useEffect(() => {
+    const fetchBooks = async () => {
+      try {
+        const response = await fetch(`https://6ac9270bfd7c536b1bda89ef.mockapi.io/books`)
+        if (!response.ok) {
+          throw new Error('Failed to fetch books')
+        }
+        const data = await response.json()
+        setBooks(data)
+        console.log(data)
+      } catch (err) {
+        console.error(err instanceof Error ? err.message : err)
+      }
+    }
+    fetchBooks()
+  }, [])
 
   return (
     <>
@@ -40,165 +59,13 @@ const Main = () => {
         
       </section>
 
-    <section className={styles['container results']} >
-      <div className={styles['results__head']}>
-        <h2 className={styles['results__title']}>Результати для «Жадан»</h2>
-        <p className={styles['results__meta']}>Знайдено 6 видань · джерело: Open Library</p>
-      </div>
-      <div className={styles['book-grid']}>
-        <BooksList books={[]} />
-        {/* <article className={styles['book-card']}>
-          <a href="book.html" className={styles['book-card__cover-link']} aria-label="Відкрити книгу Інтернат">
-            <div className={styles['cover']} 
-              // style="--cover-bg: #2E4A62; --cover-fg: #FFFFFF"
-            >
-              <span className={styles['cover__title']}>Інтернат</span>
-              <span className={styles['cover__author']}>Сергій Жадан</span>
-            </div>
-          </a>
-          <div className={styles['book-card__info']}>
-            <a href="book.html" className={styles['book-card__title']}>Інтернат</a>
-            <span className={styles['book-card__meta']}>Сергій Жадан · 2017</span>
-          </div>
-          <button type="button" className={styles['btn']} aria-pressed="true" data-toggle>
-            <span className={styles['when-added']}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg> На полиці</span>
-            <span className={styles['when-not-added']}><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg> На полицю</span>
-          </button>
-        </article>
-        <article className={styles['book-card']}>
-          <a href="book.html" className={styles['book-card__cover-link']} aria-label="Відкрити книгу Ворошиловград">
-            <div className={styles['cover']}   
-              // style="--cover-bg: #8C3B2E; --cover-fg: #FFFFFF"
-            >
-              <span className={styles['cover__title']}>Ворошиловград</span>
-              <span className={styles['cover__author']}>Сергій Жадан</span>
-            </div>
-          </a>
-          <div className={styles['book-card__info']}>
-            <a href="book.html" className={styles['book-card__title']}>Ворошиловград</a>
-            <span className={styles['book-card__meta']}>Сергій Жадан · 2010</span>
-          </div>
-          <button type="button" className={styles['btn']} aria-pressed="false" data-toggle>
-            <span className={styles['when-added']}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg> На полиці</span>
-            <span className={styles['when-not-added']}><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg> На полицю</span>
-          </button>
-        </article>
-        <article className={styles['book-card']}>
-          <a href="book.html" className={styles['book-card__cover-link']} aria-label="Відкрити книгу Месопотамія">
-            <div className={styles['cover']}   
-              // style="--cover-bg: #3F5E3A; --cover-fg: #FFFFFF"
-            >
-              <span className={styles['cover__title']}>Месопотамія</span>
-              <span className={styles['cover__author']}>Сергій Жадан</span>
-            </div>
-          </a>
-          <div className={styles['book-card__info']}>
-            <a href="book.html" className={styles['book-card__title']}>Месопотамія</a>
-            <span className={styles['book-card__meta']}>Сергій Жадан · 2014</span>
-          </div>
-          <button type="button" className={styles['btn']} aria-pressed="false" data-toggle>
-            <span className={styles['when-added']}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg> На полиці</span>
-            <span className={styles['when-not-added']}><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2.4" strokeLinecap ="round" aria-hidden="true">
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg> На полицю</span>
-          </button>
-        </article>
-        <article className={styles['book-card']}>
-          <a href="book.html" className={styles['book-card__cover-link']} aria-label="Відкрити книгу Депеш Мod">
-            <div className={styles['cover']} 
-              // style="--cover-bg: #E3B448; --cover-fg: #1B1F24"
-            >
-              <span className={styles['cover__title']}>Депеш Мod</span>
-              <span className={styles['cover__author']}>Сергій Жадан</span>
-            </div>
-          </a>
-          <div className={styles['book-card__info']}>
-            <a href="book.html" className={styles['book-card__title']}>Депеш Мod</a>
-            <span className={styles['book-card__meta']}>Сергій Жадан · 2004</span>
-          </div>
-          <button type="button" className={styles['btn']} aria-pressed="false" data-toggle>
-            <span className={styles['when-added']}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg> На полиці</span>
-            <span className={styles['when-not-added']}><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg> На полицю</span>
-          </button>
-        </article>
-        <article className={styles['book-card']}>
-          <a href="book.html" className={styles['book-card__cover-link']} aria-label="Відкрити книгу Anarchy in the UKR">
-            <div className={styles['cover']} 
-              // style="--cover-bg: #1E1E24; --cover-fg: #FFFFFF"
-            >
-              <span className={styles['cover__title']}>Anarchy in the UKR</span>
-              <span className={styles['cover__author']}>Сергій Жадан</span>
-            </div>
-          </a>
-          <div className={styles['book-card__info']}>
-            <a href="book.html" className={styles['book-card__title']}>Anarchy in the UKR</a>
-            <span className={styles['book-card__meta']}>Сергій Жадан · 2005</span>
-          </div>
-          <button type="button" className={styles['btn']} aria-pressed="false" data-toggle>
-            <span className={styles['when-added']}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg> На полиці</span>
-            <span className={styles['when-not-added']}><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg> На полицю</span>
-          </button>
-        </article>
-        <article className={styles['book-card']}>
-          <a href="book.html" className={styles['book-card__cover-link']} aria-label="Відкрити книгу Гімн демократичної молоді">
-            <div className={styles['cover']} 
-              // style="--cover-bg: #5B4A7A; --cover-fg: #FFFFFF"
-            >
-              <span className={styles['cover__title']}>Гімн демократичної молоді</span>
-              <span className={styles['cover__author']}>Сергій Жадан</span>
-            </div>
-          </a>
-          <div className={styles['book-card__info']}>
-            <a href="book.html" className={styles['book-card__title']}>Гімн демократичної молоді</a>
-            <span className={styles['book-card__meta']}>Сергій Жадан · 2006</span>
-          </div>
-          <button type="button" className={styles['btn']} aria-pressed="false" data-toggle>
-            <span className={styles['when-added']}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg> На полиці</span>
-            <span className={styles['when-not-added']}><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                <line x1="12" y1="5" x2="12" y2="19" />
-                <line x1="5" y1="12" x2="19" y2="12" />
-              </svg> На полицю</span>
-          </button>
-        </article> */}
-      </div>
-    </section>
+      <section className={'container ' + styles.results} >
+        <div className={styles['results__head']}>
+          <h2 className={styles['results__title']}>Результати для «Жадан»</h2>
+          <p className={styles['results__meta']}>Знайдено 6 видань · джерело: Open Library</p>
+        </div>
+        <BooksList books={books} />
+      </section>
     </>
   )
 }
