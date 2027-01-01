@@ -10,17 +10,26 @@ const BookItem = ({ book }: BookItemProps) => {
   return (
     <li>
       <article className={styles['book-card']}>
-        <Link to={`/books/${book.id}`} className={styles['book-card__cover-link']} aria-label={`Відкрити книгу ${book.title}`}>
+        <Link 
+          to={`/books/${book.id}`} 
+          className={styles['book-card__cover-link']} 
+          aria-label={`Відкрити книгу ${book.title}`}
+        >
           <div className={styles['cover']}   
-            // style="--cover-bg: #8C3B2E; --cover-fg: #FFFFFF"
+            // style={{ "--cover-bg": "#8C3B2E", "--cover-fg": "#FFFFFF" } as React.CSSProperties}
           >
             <span className={styles['cover__title']}>{book.title}</span>
-            <span className={styles['cover__author']}>{book.author}</span>
+            <span className={styles['cover__author']}>{book.authors.join(', ')}</span>
           </div>
         </Link>
         <div className={styles['book-card__info']}>
-          <Link to={`/books/${book.id}`} className={styles['book-card__title']}>{book.title}</Link>
-          <span className={styles['book-card__meta']}>{book.author} · {book.publishedAt}</span>
+          <Link 
+            to={`/books/${book.id}`} 
+            className={styles['book-card__title']}
+          >
+            {book.title}
+          </Link>
+          <span className={styles['book-card__meta']}>{book.authors.join(', ')} · {book.year}</span>
         </div>
         <button type="button" className={styles['btn']} aria-pressed="false" data-toggle>
           <span className={styles['when-added']}>
