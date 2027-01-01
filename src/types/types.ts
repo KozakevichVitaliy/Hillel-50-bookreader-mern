@@ -1,17 +1,21 @@
 export interface Book {
   id: string;
-  author: string;
+  authors: string[];
   title: string;
-  publishedAt: number;
+  year: number;
   rating: number;
-  reviews: BookReview[];
+  // reviews: BookReview[];
   description: string;
-  tags: string[];
+  subjects: string[];
+  genre: string;
+  cover: Record<string, string>;
+  openLibraryKey: null;
+  createdAt: string;
 }
 
-interface BookReview {
-  author: string;
-  publishedAt: string;
-  text: string;
-  rating: number;
-}
+// interface BookReview {
+//   author: string;
+//   publishedAt: string;
+//   text: string;
+//   rating: number;
+// }

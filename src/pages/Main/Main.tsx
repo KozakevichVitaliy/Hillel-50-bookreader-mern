@@ -2,9 +2,11 @@ import { useState } from 'react'
 import BooksList from '../../components/BooksList/BooksList'
 import SearchForm from '../../components/SearchForm/SearchForm'
 import styles from './Main.module.scss'
+import ChipsList from '../../components/ChipsList/ChipsList'
 
 const Main = () => {
   const [searchQuery, setSearchQuery] = useState('')
+  const [category, setCategory] = useState('')
 
   const handleSubmitForm = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -15,30 +17,27 @@ const Main = () => {
     setSearchQuery(event.target.value)
   }
 
+  const handleChangeCategory = (category: string) => {
+    setCategory(category)
+  }
+
   return (
     <>
       <section className={'container ' + styles.hero}>
         <h1 className={styles['hero__title']}>Знайдіть наступну книгу</h1>
-        <p className={styles['hero__lead']}>Шукайте серед мільйонів видань з Open Library і додавайте їх на свою полицю.</p>
+        <p className={styles['hero__lead']}>
+          Шукайте серед мільйонів видань з Open Library і додавайте їх на свою полицю.
+        </p>
         <SearchForm 
           searchQuery={searchQuery} 
           onChange={handleChangeQuery} 
           onSubmit={handleSubmitForm} 
         />
-        <div className={styles.chips} role="group" aria-label="Жанр" data-single-select>
-          <button 
-            type="button" 
-            className={styles.chip} 
-            aria-pressed="true"
-          >
-            Усі
-          </button>
-          <button 
-            type="button" className={styles.chip} aria-pressed="false">Художня</button>
-          <button type="button" className={styles.chip} aria-pressed="false">Нон-фікшн</button>
-          <button type="button" className={styles.chip} aria-pressed="false">Програмування</button>
-          <button type="button" className={styles.chip} aria-pressed="false">Поезія</button>
-        </div>
+        <ChipsList 
+          selectedCategory={category}
+          onSelectCategory={handleChangeCategory}
+        />
+        
       </section>
 
     <section className={styles['container results']} >
