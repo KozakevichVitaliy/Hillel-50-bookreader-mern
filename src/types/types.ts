@@ -8,9 +8,14 @@ export interface Book {
   description: string;
   subjects: string[];
   genre: string;
-  cover: Record<string, string>;
+  cover: BookCover;
   openLibraryKey: null;
   createdAt: string;
+}
+
+interface BookCover {
+  bg: string;
+  fg: string;
 }
 
 // interface BookReview {

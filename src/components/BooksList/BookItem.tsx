@@ -16,7 +16,10 @@ const BookItem = ({ book }: BookItemProps) => {
           aria-label={`Відкрити книгу ${book.title}`}
         >
           <div className={styles['cover']}   
-            // style={{ "--cover-bg": "#8C3B2E", "--cover-fg": "#FFFFFF" } as React.CSSProperties}
+            style={{ 
+              backgroundColor: book.cover.bg, 
+              color: book.cover.fg 
+            }}
           >
             <span className={styles['cover__title']}>{book.title}</span>
             <span className={styles['cover__author']}>{book.authors.join(', ')}</span>
